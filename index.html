@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>關西紅葉行 · 2025 / 11.17 – 11.24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Shippori+Mincho:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f6efe2;
+    --paper-2:#efe5d2;
+    --ink:#1c1410;
+    --ink-2:#3b2a1f;
+    --maple:#b3361c;
+    --maple-deep:#8a1c0c;
+    --persimmon:#e0651b;
+    --gold:#c89a3a;
+    --moss:#5a6a3b;
+    --sumi:#2a2018;
+    --line:rgba(28,20,16,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Shippori Mincho","Noto Serif JP",ui-serif,Georgia,serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 700px at 85% -10%,rgba(224,101,27,.18),transparent 60%),
+      radial-gradient(900px 600px at -10% 30%,rgba(179,54,28,.12),transparent 60%),
+      linear-gradient(180deg,#faf3e3 0%,#f3e9d3 100%);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* washi paper texture */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(rgba(60,40,20,.05) 1px,transparent 1.4px),
+      radial-gradient(rgba(60,40,20,.04) 1px,transparent 1.2px);
+    background-size:3px 3px,7px 7px;
+    background-position:0 0,1px 2px;
+    mix-blend-mode:multiply;
+  }
+  a{color:var(--maple-deep);text-decoration:none;border-bottom:1px dotted rgba(138,28,12,.45)}
+  a:hover{color:var(--persimmon);border-bottom-color:var(--persimmon)}
+
+  /* ----- floating leaves ----- */
+  .leaves{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .leaf{
+    position:absolute;top:-40px;font-size:22px;opacity:.55;
+    animation:fall linear infinite;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.15));
+  }
+  @keyframes fall{
+    0%{transform:translateY(-10vh) translateX(0) rotate(0)}
+    100%{transform:translateY(110vh) translateX(40px) rotate(540deg)}
+  }
+
+  /* ----- hero ----- */
+  .hero{
+    position:relative;z-index:2;
+    min-height:88vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:80px 24px 60px;
+    background:
+      radial-gradient(800px 400px at 50% 110%,rgba(255,255,255,.5),transparent 60%);
+  }
+  .hero .stamp{
+    display:inline-block;border:2px solid var(--maple-deep);color:var(--maple-deep);
+    padding:6px 14px;border-radius:6px;letter-spacing:.4em;font-size:11px;
+    transform:rotate(-3deg);margin-bottom:28px;
+    font-family:"Noto Serif JP",serif;font-weight:700;
+    background:rgba(255,253,247,.4);
+  }
+  .hero h1{
+    font-family:"Noto Serif JP","Shippori Mincho",serif;
+    font-weight:900;font-size:clamp(44px,8vw,108px);
+    margin:0;line-height:1.05;
+    background:linear-gradient(180deg,#7a1a08 0%,#b3361c 50%,#e0651b 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 1px 0 rgba(255,255,255,.4);
+    letter-spacing:.04em;
+  }
+  .hero h1 .sub{display:block;font-size:.32em;letter-spacing:.6em;color:var(--ink-2);margin-top:20px;-webkit-text-fill-color:var(--ink-2);background:none}
+  .hero .dates{
+    margin-top:32px;font-family:"Inter",sans-serif;font-weight:300;
+    color:var(--ink-2);letter-spacing:.18em;font-size:14px;
+  }
+  .hero .dates b{color:var(--maple-deep);font-weight:600}
+  .hero .scroll{
+    margin-top:56px;font-size:12px;letter-spacing:.4em;color:var(--ink-2);
+    font-family:"Inter",sans-serif;opacity:.6;
+  }
+  .hero .scroll::after{content:"";display:block;width:1px;height:50px;background:var(--ink-2);margin:14px auto 0;opacity:.5}
+
+  /* hand-drawn divider */
+  .torii{
+    position:absolute;top:36px;left:50%;transform:translateX(-50%);
+    font-size:38px;color:var(--maple-deep);opacity:.7;
+  }
+
+  /* ----- nav ----- */
+  nav.daynav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,239,226,.85);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:10px 0;
+  }
+  nav.daynav ul{
+    list-style:none;margin:0;padding:0 16px;
+    display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
+    font-family:"Inter",sans-serif;font-size:12px;letter-spacing:.1em;
+  }
+  nav.daynav a{
+    display:inline-block;padding:6px 12px;border-radius:999px;
+    color:var(--ink-2);border:1px solid transparent;background:transparent;
+  }
+  nav.daynav a:hover{background:var(--maple-deep);color:#fff;border-color:var(--maple-deep)}
+
+  /* ----- main ----- */
+  main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:60px 24px 120px}
+
+  .day{
+    position:relative;
+    margin:60px 0;
+    padding:36px 36px 32px;
+    background:linear-gradient(180deg,rgba(255,253,247,.95),rgba(255,250,236,.9));
+    border:1px solid var(--line);
+    border-radius:4px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.7) inset,
+      0 12px 30px -18px rgba(60,30,10,.35),
+      0 30px 60px -40px rgba(60,30,10,.2);
+  }
+  .day::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,var(--maple-deep),var(--persimmon),var(--gold));
+    border-radius:4px 0 0 4px;
+  }
+
+  .day-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px;
+    flex-wrap:wrap;gap:14px;
+  }
+  .day-head .lead{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+  .daynum{
+    font-family:"Noto Serif JP",serif;font-weight:900;
+    font-size:52px;color:var(--maple-deep);letter-spacing:.02em;line-height:1;
+  }
+  .daynum small{display:block;font-size:13px;letter-spacing:.4em;color:var(--ink-2);margin-bottom:8px;font-weight:500}
+  .day-title{
+    font-family:"Noto Serif JP",serif;font-weight:700;font-size:28px;
+    color:var(--ink);margin:0;
+  }
+  .day-title em{font-style:normal;color:var(--maple-deep)}
+  .pill{
+    display:inline-block;font-family:"Inter",sans-serif;font-size:11px;letter-spacing:.18em;
+    padding:5px 12px;border-radius:999px;
+    background:var(--maple-deep);color:#fff;text-transform:uppercase;
+  }
+  .pill.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+
+  .hotel{
+    display:flex;gap:14px;align-items:flex-start;
+    background:rgba(200,154,58,.08);
+    border:1px dashed rgba(200,154,58,.45);
+    border-radius:6px;padding:14px 18px;margin:18px 0 6px;
+    font-family:"Inter",sans-serif;font-size:14px;color:var(--ink-2);
+  }
+  .hotel .ico{font-size:22px;line-height:1.2}
+  .hotel b{font-family:"Noto Serif JP",serif;color:var(--ink);font-size:15px;display:block;margin-bottom:4px}
+  .hotel .meta{font-size:12px;color:var(--ink-2);opacity:.85;margin-top:4px}
+  .hotel .price{color:var(--maple-deep);font-weight:600;letter-spacing:.05em}
+
+  .timeline{margin:22px 0 8px;padding:0;list-style:none;position:relative}
+  .timeline::before{
+    content:"";position:absolute;left:14px;top:8px;bottom:8px;width:2px;
+    background:repeating-linear-gradient(180deg,var(--maple-deep) 0 4px,transparent 4px 10px);
+  }
+  .timeline li{
+    position:relative;padding:10px 0 10px 42px;
+  }
+  .timeline li::before{
+    content:"";position:absolute;left:8px;top:16px;width:14px;height:14px;
+    border-radius:50%;background:var(--paper);border:3px solid var(--maple-deep);
+    box-shadow:0 0 0 3px var(--paper);
+  }
+  .timeline .time{
+    display:inline-block;font-family:"Inter",sans-serif;font-size:11px;letter-spacing:.18em;
+    color:#fff;background:var(--ink);padding:2px 8px;border-radius:3px;margin-right:8px;
+    vertical-align:1px;
+  }
+  .timeline h4{
+    margin:0 0 4px;font-family:"Noto Serif JP",serif;font-size:18px;font-weight:700;
+    color:var(--ink);
+  }
+  .timeline p{margin:4px 0;font-family:"Inter",sans-serif;font-size:14px;color:var(--ink-2)}
+  .timeline .tags{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+  .tag{
+    font-family:"Inter",sans-serif;font-size:10.5px;letter-spacing:.1em;
+    padding:2px 8px;border-radius:3px;background:rgba(179,54,28,.1);color:var(--maple-deep);
+    text-transform:uppercase;
+  }
+
+  .note{
+    margin-top:14px;padding:14px 18px;border-left:3px solid var(--gold);
+    background:rgba(200,154,58,.07);font-family:"Inter",sans-serif;font-size:13.5px;color:var(--ink-2);
+    border-radius:0 4px 4px 0;
+  }
+  .note b{color:var(--ink);font-family:"Noto Serif JP",serif}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:680px){.grid2{grid-template-columns:1fr}}
+
+  /* highlight cards inside day 4 */
+  .highlight{
+    margin:18px 0;padding:18px 22px;border-radius:6px;
+    background:linear-gradient(135deg,#7a1a08 0%,#b3361c 60%,#e0651b 100%);
+    color:#fff7e8;
+  }
+  .highlight h4{margin:0 0 8px;font-family:"Noto Serif JP",serif;font-size:20px}
+  .highlight p{margin:6px 0;font-family:"Inter",sans-serif;font-size:13.5px;line-height:1.7}
+  .highlight a{color:#ffe9c9;border-bottom-color:rgba(255,233,201,.5)}
+
+  /* ----- intro & section breaks ----- */
+  .intro{
+    max-width:760px;margin:0 auto 40px;text-align:center;
+    font-family:"Noto Serif JP",serif;font-size:16px;color:var(--ink-2);
+    padding:0 16px;
+  }
+  .intro .kanji{
+    display:block;font-size:46px;color:var(--maple-deep);margin-bottom:10px;letter-spacing:.4em;
+  }
+  .section-title{
+    text-align:center;margin:80px 0 30px;
+    font-family:"Noto Serif JP",serif;font-weight:700;
+    color:var(--ink);font-size:22px;letter-spacing:.3em;
+  }
+  .section-title::before,.section-title::after{
+    content:"";display:inline-block;width:60px;height:1px;background:var(--maple-deep);
+    vertical-align:middle;margin:0 16px;opacity:.6;
+  }
+
+  /* ----- info box ----- */
+  .info-card{
+    background:rgba(255,253,247,.95);
+    border:1px solid var(--line);border-radius:4px;padding:24px 28px;margin:18px 0;
+  }
+  .info-card h3{
+    font-family:"Noto Serif JP",serif;font-size:18px;margin:0 0 12px;
+    color:var(--maple-deep);letter-spacing:.05em;
+  }
+  .info-card ul{margin:8px 0;padding-left:22px;font-family:"Inter",sans-serif;font-size:14px;color:var(--ink-2)}
+  .info-card li{margin:5px 0}
+
+  /* ----- footer ----- */
+  footer{
+    position:relative;z-index:2;text-align:center;padding:60px 20px 80px;
+    color:var(--ink-2);font-family:"Inter",sans-serif;font-size:12px;letter-spacing:.2em;
+    border-top:1px solid var(--line);
+  }
+  footer .seal{
+    display:inline-block;width:46px;height:46px;border:2px solid var(--maple-deep);
+    color:var(--maple-deep);border-radius:6px;line-height:42px;font-size:22px;
+    font-family:"Noto Serif JP",serif;margin-bottom:18px;transform:rotate(-4deg);
+    background:rgba(255,253,247,.6);
+  }
+
+  /* small touches */
+  .kana{font-family:"Noto Serif JP",serif;color:var(--maple-deep);font-weight:700}
+  .small{font-family:"Inter",sans-serif;font-size:12px;color:var(--ink-2);opacity:.85}
+  ::selection{background:var(--maple-deep);color:#fff7e8}
+</style>
+</head>
+<body>
+
+<div class="leaves" aria-hidden="true">
+  <span class="leaf" style="left:5%;animation-duration:14s;animation-delay:0s">🍁</span>
+  <span class="leaf" style="left:18%;animation-duration:18s;animation-delay:3s">🍂</span>
+  <span class="leaf" style="left:32%;animation-duration:12s;animation-delay:6s">🍁</span>
+  <span class="leaf" style="left:48%;animation-duration:20s;animation-delay:1s">🍂</span>
+  <span class="leaf" style="left:62%;animation-duration:15s;animation-delay:8s">🍁</span>
+  <span class="leaf" style="left:75%;animation-duration:17s;animation-delay:4s">🍂</span>
+  <span class="leaf" style="left:88%;animation-duration:13s;animation-delay:7s">🍁</span>
+  <span class="leaf" style="left:95%;animation-duration:19s;animation-delay:2s">🍂</span>
+</div>
+
+<header class="hero">
+  <span class="torii">⛩</span>
+  <span class="stamp">KANSAI · AUTUMN · 2025</span>
+  <h1>
+    關西紅葉
+    <span class="sub">KYOTO · OSAKA · BIWAKO</span>
+  </h1>
+  <div class="dates">
+    <b>2025.11.17</b> &nbsp; — &nbsp; <b>2025.11.24</b> &nbsp; · &nbsp; 8 DAYS · 7 NIGHTS
+  </div>
+  <div class="scroll">SCROLL · 旅のはじまり</div>
+</header>
+
+<nav class="daynav" aria-label="Day navigation">
+  <ul>
+    <li><a href="#d1">11.17 抵達</a></li>
+    <li><a href="#d2">11.18 京都</a></li>
+    <li><a href="#d3">11.19 琵琶湖</a></li>
+    <li><a href="#d4">11.20 紅葉隧道</a></li>
+    <li><a href="#d5">11.21 嵐山</a></li>
+    <li><a href="#d6">11.22 東山</a></li>
+    <li><a href="#d7">11.23 大阪</a></li>
+    <li><a href="#d8">11.24 返台</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section class="intro">
+    <span class="kanji">紅 葉 狩 り</span>
+    一場橫跨京阪、琵琶湖與大阪的深秋旅行。<br/>
+    沿著叡山電鐵的紅葉隧道、水路閣的青苔、貴船神社的燈籠，<br/>
+    把每一個被楓葉染紅的日子，留在這裡。
+  </section>
+
+  <!-- DAY 1 -->
+  <article class="day" id="d1">
+    <div class="day-head">
+      <div class="lead">
+        <div class="daynum"><small>DAY 01 · MON</small>11/17</div>
+        <h2 class="day-title">抵達關西 · <em>箕面の山荘</em></h2>
+      </div>
+      <span class="pill">Arrival</span>
+    </div>
+
+    <div class="hotel">
+      <div class="ico">🏯</div>
+      <div>
+        <b>山荘 風の杜 · Sanso Kaze no Mori</b>
+        <div>2 Chome-14-71 Minoo, Minoh, Osaka 562-0001</div>
+        <div class="meta">含早餐 · <span class="price">7,197 元</span></div>
+      </div>
+    </div>
+
+    <ul class="timeline">
+      <li>
+        <h4><span class="time">FLIGHT</span>星宇航空 Star Lux ✈ 關西機場</h4>
+        <p>スターラックス航空 — 抵達後從關西機場前往大阪車站，再轉乘前往箕面車站。</p>
+        <div class="tags"><span class="tag">Star Lux</span><span class="tag">KIX</span></div>
+      </li>
+      <li>
+        <h4><span class="time">ROUTE</span>關西機場 → 大阪駅 → 箕面駅</h4>
+        <p>抵達後直接拉行李前往近郊的山荘。<a href="https://www.minoo-kazenomori.com/lg_cn/" target="_blank" rel="noopener">飯店官網</a></p>
+      </li>
+      <li>
+        <h4><span class="time">LUGGAGE</span>JAL ABC 寄送行李</h4>
+        <p>把大件行李直送 <b>京阪京都站南酒店</b>，11/18 入住當日領取。</p>
+      </li>
+    </ul>
+
+    <div class="note">
+      <b>📦 寄件資訊備忘</b><br/>
+      送至：Hotel Keihan Kyoto Ekiminami（京都站南酒店）<br/>
+      備註欄填：<i>"Check-in date: November 18th"</i>
+    </div>
+  </article>
+
+  <!-- DAY 2 -->
+  <article class="day" id="d2">
+    <div class="day-head">
+      <div class="lead">
+        <div class="daynum"><small>DAY 02 · TUE</small>11/18</div>
+        <h2 class="day-title">入京都 · <em>站南夜壽司</em></h2>
+      </div>
+      <span class="pill">Kyoto</span>
+    </div>
+
+    <div class="hotel">
+      <div class="ico">🛏</div>
+      <div>
+        <b>Hotel Keihan Kyoto Ekiminami · 京阪 京都站南酒店</b>
+        <div>55 Higashikujo Muromachi, Minami Ward, Kyoto</div>
+        <div class="meta">含早餐 · <span class="price">4,565 元</span></div>
+      </div>
+    </div>
+
+    <ul class="timeline">
+      <li>
+        <h4><span class="time">DAY</span>前往京都 · 京都車站百貨</h4>
+        <p>從箕面前往京都，於京都車站百貨內覓食午餐、領取寄送行李。</p>
+      </li>
+      <li>
+        <h4><span class="time">19:00</span>🍣 Kyoto Sushi Motoki</h4>
+        <p>11/18 (Tue) · 2 人 · 已訂位 ·
+          <a href="https://tabelog.com/en/kyoto/A2601/A260101/26039689/" target="_blank" rel="noopener">Tabelog 訂位頁</a>
+        </p>
+        <div class="tags"><span class="tag">Reservation</span><span class="tag">Sushi</span></div>
+      </li>
+    </ul>
+  </article>
+
+  <!-- DAY 3 -->
+  <article class="day" id="d3">
+    <div class="day-head">
+      <div class="lead">
+        <div class="daynum"><small>DAY 03 · WED</small>11/19</div>
+        <h2 class="day-title">琵琶湖 · <em>湖畔の朝</em></h2>
+      </div>
+      <span class="pill">Biwako</span>
+    </div>
+
+    <div class="hotel">
+      <div class="ico">🌊</div>
+      <div>
+        <b>Biwako Hotel · 琵琶湖飯店</b>
+        <div>滋賀縣 大津市 · 湖畔房</div>
+        <div class="meta">含早餐 · <span class="price">6,907 元</span></div>
+      </div>
+    </div>
+
+    <ul class="timeline">
+      <li>
+        <h4><span class="time">JR</span>京都 → 大津</h4>
+        <p>JR 短程移動至大津，入住湖畔飯店。傍晚於湖邊散步、看夕陽倒映在比叡山上。</p>
+        <p><a href="https://maps.app.goo.gl/7L9jaY2QANgKM4hM6" target="_blank" rel="noopener">Google Map · Biwako Hotel</a></p>
+        <div class="tags"><span class="tag">Sunset</span><span class="tag">Lake View</span></div>
+      </li>
+    </ul>
+  </article>
+
+  <!-- DAY 4 -->
+  <article class="day" id="d4">
+    <div class="day-head">
+      <div class="lead">
+        <div class="daynum"><small>DAY 04 · THU</small>11/20</div>
+        <h2 class="day-title">琉璃光院 · <em>紅葉隧道</em></h2>
+      </div>
+      <span class="pill">★ Highlight</span>
+    </div>
+
+    <div class="hotel">
+      <div class="ico">🛏</div>
+      <div>
+        <b>Hotel Keihan Kyoto Ekiminami · 京阪 京都站南酒店</b>
+        <div class="meta">無早餐 · <a href="https://www.hotelkeihan.co.jp/kyoto-e/" target="_blank" rel="noopener">飯店官網</a></div>
+      </div>
+    </div>
+
+    <ul class="timeline">
+      <li>
+        <h4><span class="time">15:20</span>🍁 琉璃光院 Ruriko-in</h4>
+        <p>春秋兩季限定開放。漆面書桌倒映滿庭楓紅，是京都最具代表性的紅葉名所之一。</p>
+        <div class="tags"><span class="tag">Limited Season</span><span class="tag">Reflection</span></div>
+      </li>
+      <li>
+        <h4><span class="time">17:40</span>🚋 寶池站 (E06) 上車</h4>
+        <p>提前抵達寶池站，搭乘 <b>17:58</b> 班次的叡山電鐵，目標貴船口。
+          <a href="https://maps.app.goo.gl/Bhzyo9JdZ3N6dBnR6" target="_blank" rel="noopener">琉璃光院 → 貴船口</a> ·
+          <a href="https://eizandensha.co.jp/uploads/467_file_path1.pdf" target="_blank" rel="noopener">時刻表 PDF</a>
+        </p>
+      </li>
+    </ul>
+
+    <div class="highlight">
+      <h4>🍁 紅葉隧道 · もみじのトンネル</h4>
+      <p>叡山電鐵 <b>市原(E14) → 二瀨(E15)</b> 之間，250 公尺的紅葉隧道。秋夜亮燈時段車內燈會熄滅，列車放慢速度，彷彿穿越時空。</p>
+      <p>📅 點燈期間 11/01 – 11/24 · 日落 ~ 21:00</p>
+      <p>🎫 叡山電鐵一日券 1,200 円（兒童 600 円）；不頻繁上下車可直接刷 Suica / ICOCA。</p>
+      <p>🛋 座位攻略：往鞍馬方向坐右側、往出町柳方向坐左側；車頭與車尾視野最好。きらら展望列車（車頭有 🍁 標誌）需照時刻表掐點上車。</p>
+      <p>🚇 出町柳站是叡山電鐵始發站，從那邊前往隧道區段約 20 分鐘。</p>
+    </div>
+
+    <ul class="timeline">
+      <li>
+        <h4><span class="time">DUSK</span>⛩ 貴船神社 Kifune Shrine</h4>
+        <p>「貴船口站」下車轉巴士，或走路 30 分鐘（3 km）。營業到 20:30，可試試水占卜。</p>
+        <div class="tags"><span class="tag">Lanterns</span><span class="tag">Mizuura</span></div>
+      </li>
+      <li>
+        <h4><span class="time">EAT</span>🍜 一乘寺拉麵街 / 慧文社</h4>
+        <p>沿線可順遊：慧文社書店（全球十大最美書店）→ 一乘寺拉麵街 → 紅葉隧道 → 貴船神社。</p>
+      </li>
+    </ul>
+
+    <div class="note">
+      <b>💡 TIP</b> · 普通列車（ひえい）和きらら展望共用同一條軌道，普通列車也會滅燈，人少很多，是備選方案。
+    </div>
+  </article>
+
+  <!-- DAY 5 -->
+  <article class="day" id="d5">
+    <div class="day-head">
+      <div class="lead">
+        <div class="daynum"><small>DAY 05 · FRI</small>11/21</div>
+        <h2 class="day-title">嵐山 · <em>祐齋亭の青</em></h2>
+      </div>
+      <span class="pill">Arashiyama</span>
+    </div>
+
+    <div class="hotel">
+      <div class="ico">🛏</div>
+      <div>
+        <b>Hotel Keihan Kyoto Ekiminami</b>
+        <div class="meta">含早餐</div>
+      </div>
+    </div>
+
+    <ul class="timeline">
+      <li>
+        <h4><span class="time">11:00</span>🟦 祐齋亭 Yusai-tei</h4>
+        <p>嵐山保津川畔的染色藝術之家。圓窗、嵐山的紅，加上漆面映入水面的「夢幻廳」，是這趟旅程的另一個招牌一格。</p>
+        <div class="tags"><span class="tag">Reflection</span><span class="tag">Round Window</span></div>
+      </li>
+    </ul>
+  </article>
+
+  <!-- DAY 6 -->
+  <article class="day" id="d6">
+    <div class="day-head">
+      <div class="lead">
+        <div class="daynum"><small>DAY 06 · SAT</small>11/22</div>
+        <h2 class="day-title">東山一日 · <em>33 間堂夜參</em></h2>
+      </div>
+      <span class="pill">Higashiyama</span>
+    </div>
+
+    <div class="hotel">
+      <div class="ico">🛏</div>
+      <div>
+        <b>Hotel Keihan Kyoto Ekiminami</b>
+        <div class="meta">含早餐</div>
+      </div>
+    </div>
+
+    <ul class="timeline">
+      <li>
+        <h4><span class="time">AM</span>🏯 南禪寺 · 水路閣 Nanzen-ji Aqueduct</h4>
+        <p>明治時代的紅磚水道橋穿越禪寺庭院，靜謐又奇異的明治復古感。
+          <a href="https://maps.app.goo.gl/DCJzWHMjaaDXRqFC7" target="_blank" rel="noopener">Google Map</a>
+        </p>
+      </li>
+      <li>
+        <h4><span class="time">LUNCH</span>🍱 京都市區料理</h4>
+        <p>於東山周邊覓食，午後沿哲學之道散步。</p>
+      </li>
+      <li>
+        <h4><span class="time">PM</span>🍂 哲學之道 Philosopher's Path</h4>
+        <p>選走一小段。櫻花季與紅葉季同樣經典，沿著疏水道的小徑很適合放空。
+          <a href="https://maps.app.goo.gl/iY9ShxxkEyrEJcUn6" target="_blank" rel="noopener">Map</a>
+        </p>
+      </li>
+      <li>
+        <h4><span class="time">CAFE</span>☕ Blue Bottle Kyoto</h4>
+        <p>南禪寺附近店面，老町家改建。
+          <a href="https://maps.app.goo.gl/psdbWTEdRbHfMJrJ9" target="_blank" rel="noopener">南禪寺店</a> ·
+          <a href="https://maps.app.goo.gl/WXa7eLj1iFJHLziJA" target="_blank" rel="noopener">京都本店</a>
+        </p>
+      </li>
+      <li>
+        <h4><span class="time">17:00</span>🕯 33 間堂 · 夜間特別參拜</h4>
+        <p>東山區 33 間堂馬瓦里町 657 · 開放時間 17:00–19:00（16:30 起售票）。<br/>
+          <b>17:30</b> 僧侶誦經表演 30–40 分鐘，是限定的精神時刻。</p>
+        <div class="tags"><span class="tag">Night</span><span class="tag">Ceremony</span></div>
+      </li>
+    </ul>
+
+    <div class="note">
+      <b>🍡 順道一試</b> · 鍵善良房 · 祇園必吃黑糖葛切。冰涼透亮、Q 彈到難以形容。
+    </div>
+  </article>
+
+  <!-- DAY 7 -->
+  <article class="day" id="d7">
+    <div class="day-head">
+      <div class="lead">
+        <div class="daynum"><small>DAY 07 · SUN</small>11/23</div>
+        <h2 class="day-title">大阪 · <em>中之島の美術</em></h2>
+      </div>
+      <span class="pill">Osaka</span>
+    </div>
+
+    <div class="hotel">
+      <div class="ico">🌆</div>
+      <div>
+        <b>Hotel Hankyu Respire Osaka</b>
+        <div class="meta">含早餐</div>
+      </div>
+    </div>
+
+    <ul class="timeline">
+      <li>
+        <h4><span class="time">JR</span>京都 → 大阪</h4>
+        <p>搭乘 <b>JR 雷鳥</b> 或特急前往大阪車站。
+          <a href="https://maps.app.goo.gl/6oFDwvgDf5NnBsQE7" target="_blank" rel="noopener">Google Map</a>
+        </p>
+      </li>
+      <li>
+        <h4><span class="time">PM</span>🖼 中之島美術館</h4>
+        <p>看當期展覽，黑色立方體建築本身也是一件作品。</p>
+        <div class="tags"><span class="tag">Art</span><span class="tag">Exhibition</span></div>
+      </li>
+    </ul>
+  </article>
+
+  <!-- DAY 8 -->
+  <article class="day" id="d8">
+    <div class="day-head">
+      <div class="lead">
+        <div class="daynum"><small>DAY 08 · MON</small>11/24</div>
+        <h2 class="day-title">返台 · <em>さようなら</em></h2>
+      </div>
+      <span class="pill ghost">Departure</span>
+    </div>
+
+    <ul class="timeline">
+      <li>
+        <h4><span class="time">FLY</span>大阪 → 關西機場 → 台灣</h4>
+        <p>從大阪車站前往關西機場搭機返台。
+          <a href="https://maps.app.goo.gl/KKoNt87jgTwXELZY8" target="_blank" rel="noopener">Google Map · 機場路線</a>
+        </p>
+      </li>
+    </ul>
+  </article>
+
+  <!-- INFO -->
+  <h2 class="section-title">旅 の し お り</h2>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h3>🍁 紅葉資訊</h3>
+      <ul>
+        <li>京都紅葉特報 — <a href="https://souda-kyoto.jp/guide/season/koyo/index.html" target="_blank" rel="noopener">souda-kyoto.jp</a></li>
+        <li>叡山電鐵紅葉點燈 11/1 – 11/24 · 日落 ~ 21:00</li>
+        <li>琉璃光院 · 春秋限定開放</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🏯 必訪清單</h3>
+      <ul>
+        <li>南禪寺 + 永觀堂 · Blue Bottle</li>
+        <li>33 間堂 · 夜間特別參拜</li>
+        <li>紅葉隧道 · 貴船神社</li>
+        <li>琉璃光院 · 祐齋亭</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🚆 交通備忘</h3>
+      <ul>
+        <li>叡山電鐵一日券 1,200 円（成人）/ 600 円（兒童）</li>
+        <li>不頻繁上下車：直接刷 Suica / ICOCA</li>
+        <li>京阪電車或市巴士可達出町柳站</li>
+        <li>京都 → 大阪：JR 雷鳥 / 特急</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🍡 食事メモ</h3>
+      <ul>
+        <li>Kyoto Sushi Motoki · 11/18 19:00 已訂位</li>
+        <li>京都車站百貨美食街</li>
+        <li>一乘寺拉麵街（沿叡山電鐵線）</li>
+        <li>鍵善良房 · 祇園黑糖葛切</li>
+        <li>Blue Bottle Kyoto</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="seal">京</div>
+  <div>HAVE A SAFE &amp; BEAUTIFUL TRIP · 良 い 旅 を</div>
+  <div style="margin-top:10px;opacity:.6">關西紅葉行 · 2025.11.17 – 11.24</div>
+</footer>
+
+</body>
+</html>
